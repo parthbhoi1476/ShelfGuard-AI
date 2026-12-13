@@ -6,8 +6,8 @@
 
 **Mobile-first retail intelligence and loss prevention for kirana stores and small retailers**
 
-[![Live Prototype](https://img.shields.io/badge/Live_Prototype-Vercel-2563EB?style=for-the-badge&logo=vercel)](https://shelfguard-ai-murex.vercel.app/)
-[![Demo Video](https://img.shields.io/badge/Watch_Demo-45_sec-0EA5E9?style=for-the-badge)](https://shelfguard-ai-murex.vercel.app/demo.html)
+[![Live Prototype](https://img.shields.io/badge/Live_Prototype-Vercel-2563EB?style=for-the-badge&logo=vercel)](https://shelfguardai.vercel.app/)
+[![Demo Video](https://img.shields.io/badge/Watch_Demo-45_sec-0EA5E9?style=for-the-badge)](https://shelfguardai.vercel.app/demo.html)
 [![Stage](https://img.shields.io/badge/Stage-Round_1_Concept-64748B?style=for-the-badge)](#prototype-scope)
 
 **Team Vertex Victors | iQOO Builders Cup 2026 | FinTech and Commerce**
