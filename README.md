@@ -1,30 +1,31 @@
-<div align="center">
-
 # ShelfGuard AI
 
-### Know your stock. Protect your margins.
+**Mobile inventory prototype for kirana stores**  
+Team Vertex Victors · iQOO Builders Cup 2026 · FinTech and Commerce
 
-**Mobile-first retail intelligence and loss prevention for kirana stores and small retailers**
+[**Try ShelfGuard**](https://shelfguardai.vercel.app/) · [45-second walkthrough](https://shelfguardai.vercel.app/demo.html) · [Idea deck](docs/ShelfGuard_AI_Idea_Deck.pdf) · [Stock test](tests/stock.test.js)
 
-[![Live Prototype](https://img.shields.io/badge/Live_Prototype-Vercel-2563EB?style=for-the-badge&logo=vercel)](https://shelfguardai.vercel.app/)
-[![Demo Video](https://img.shields.io/badge/Watch_Demo-45_sec-0EA5E9?style=for-the-badge)](https://shelfguardai.vercel.app/demo.html)
-[![Stage](https://img.shields.io/badge/Stage-Round_1_Concept-64748B?style=for-the-badge)](#prototype-scope)
+A shopkeeper has 16 packets of biscuits worth ₹30 each, due to expire in three days. ShelfGuard flags the batch and shows **₹480 of stock to review**. That figure is the recorded value of the batch. Actual losses depend on what sells before expiry.
 
-**Team Vertex Victors | iQOO Builders Cup 2026 | FinTech and Commerce**
+## Reproduce the example
 
-</div>
+1. Choose **Scan a product** and then **Try sample label**. The demo fills in a batch of chocolate biscuits using simulated label extraction.
+2. Check the details and choose **Confirm and save to stock**. Open **Stock** to find the batch.
+3. Open **Insights** to review stock value and alerts. Select **Read stock summary** to try the available voices.
 
-## Overview
+The prototype stores batches in the current browser. Photo capture provides a local preview. **Automatic text recognition is planned** and the sample button always fills the same example.
 
-ShelfGuard AI is a mobile-first retail intelligence concept designed to help small retailers maintain accurate stock records, review near-expiry batches, recognize low-stock items and identify the recorded value of stock at risk. It combines a phone-centric capture workflow with accessible, actionable retail insights.
+## How alerts work
 
-## Problem Statement
+| Rule | Result |
+| --- | --- |
+| Expiry is within seven days or has passed | The batch appears in the expiry list. The status distinguishes expired stock from stock due today. |
+| Quantity is five units or fewer | The batch counts as low stock. |
+| Quantity × recorded unit price | The batch contributes this amount to total stock value. |
 
-Kirana stores and independent retailers often manage stock manually. Unnoticed expiry dates, incomplete records, stock shortages and slow-moving products can cause wastage and avoidable financial losses. Complex inventory tools may create additional cost and adoption barriers.
+The [JavaScript in the app](index.html) calculates these values locally. The [smoke test](tests/stock.test.js) exercises sample capture, saving, the inventory list, expiry alerts and a write to simulated browser storage.
 
-ShelfGuard AI proposes a smartphone-based assistant that simplifies recording, verification and prioritization of inventory data without requiring dedicated scanning hardware.
-
-## Features
+## Prototype scope
 
 | Feature | Current concept status |
 |---|---|
@@ -34,25 +35,17 @@ ShelfGuard AI proposes a smartphone-based assistant that simplifies recording, v
 | Batch confirmation and inventory management | Implemented |
 | Expiry and low-stock alerts | Implemented, rule-based |
 | Stock value and risk calculations | Implemented |
-| English, Hindi and Marathi voice summaries | Browser speech synthesis; voice support may vary |
+| English, Hindi and Marathi voice summaries | Voice support depends on the browser |
 | CSV export | Implemented |
 | Local data storage | Implemented using browser localStorage |
 | Native offline OCR and barcode recognition | Planned Android prototype |
 | Advanced AI recommendations and predictive analytics | Planned |
 
-## Workflow
-
-1. Open Product Capture and capture a photo or try the sample label.
-2. Confirm the product name, batch, quantity, unit price and expiry date.
-3. Save the batch to local inventory.
-4. Review alerts and retail insights.
-5. Export the stock records as CSV if needed.
-
 ## Technology Stack
 
-**Current web concept:** HTML5, CSS3, vanilla JavaScript, browser File API, localStorage, Speech Synthesis API and Vercel.
+**Web prototype** — HTML5, CSS3, vanilla JavaScript, browser File API, localStorage, Speech Synthesis API and Vercel.
 
-**Planned native Android build:** CameraX, ML Kit on-device OCR and barcode scanning, Room database, WorkManager reminders, and optional AI-assisted explanations.
+**Android roadmap** — CameraX, ML Kit on-device OCR and barcode scanning, Room database, WorkManager reminders, and optional AI-assisted explanations.
 
 ## Run Locally
 
@@ -64,24 +57,10 @@ python -m http.server 8080
 
 Open `http://localhost:8080` in a browser. Camera capture and available voices depend on the device and browser. The concept also works directly by opening `index.html`.
 
-To run the core stock logic smoke test (Node.js):
+Run the stock test with Node.js from the project root.
 
 ```bash
 node tests/stock.test.js
-```
-
-## Repository Structure
-
-```text
-ShelfGuard-AI/
-├── index.html                           # Interactive mobile-first concept
-├── demo.html                            # Demo video landing page
-├── demo.mp4                             # 45-second concept walkthrough
-├── docs/
-│   └── ShelfGuard_AI_Idea_Deck.pdf        # Idea proposal
-├── tests/
-│   └── stock.test.js                    # Stock workflow smoke test
-└── README.md
 ```
 
 ## Team Vertex Victors
@@ -90,11 +69,3 @@ ShelfGuard-AI/
 |---|---|
 | **[Parth Bhoi](https://github.com/parthbhoi1476)** | **Team Leader** |
 | **[Lokesh Magare](https://github.com/lokeshm2845)** | Team Member |
-
-## Prototype Scope
-
-This repository contains an idea-stage interactive web concept, not a production-ready native Android application. The sample label extraction is simulated; the inventory, expiry rules and local stock calculations are functional. The native Android AI implementation is proposed for a subsequent prototype round. No real-world performance or financial savings are claimed.
-
----
-
-Developed for the **iQOO Builders Cup 2026 — FinTech and Commerce** track.
